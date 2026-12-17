@@ -10,7 +10,7 @@ import {
   AccountsIcon, CategoriesIcon, EventsIcon, StationsIcon,
 } from '@/components/staff/StaffIcons';
 import { staffNav, STAFF_LABELS } from '@/lib/staff-nav';
-import { getStaffSession } from '@/lib/staff-session';
+import { getStaffSession, signedOutNotice } from '@/lib/staff-session';
 import { count, formatPeriod, getTrackerOverview, money } from '@/lib/tracker';
 import { localeParams, resolveLocale } from '@/lib/page';
 import styles from './staff.module.css';
@@ -107,8 +107,8 @@ export default async function TrackerOverview({
       }
     >
       {!session.signedIn ? (
-        <Panel title="Sign in">
-          <PanelEmpty>Nothing is visible until you sign in.</PanelEmpty>
+        <Panel title={signedOutNotice(session).title}>
+          <PanelEmpty>{signedOutNotice(session).body}</PanelEmpty>
         </Panel>
       ) : (
         <>
